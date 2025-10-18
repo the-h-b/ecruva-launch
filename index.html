@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecruva — Weaving Nature into Living</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2d5016;
+            --secondary-color: #558b2f;
+            --accent-color: #7cb342;
+            --light-bg: #f5f7f0;
+            --white: #ffffff;
+            --dark-text: #1a1a1a;
+            --gray-text: #666666;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--gray-text);
+            background: var(--light-bg);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f7f0 0%, #e8ede6 100%);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(88, 139, 47, 0.03);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            width: 380px;
+            height: 200px;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--secondary-color);
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .tagline {
+            font-size: 1.6em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .description {
+            font-size: 1.1em;
+            color: var(--gray-text);
+            margin-bottom: 30px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .coming-soon-badge {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 15px 50px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(45, 80, 22, 0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(45, 80, 22, 0.2);
+            }
+            50% {
+                box-shadow: 0 10px 40px rgba(45, 80, 22, 0.4);
+            }
+        }
+
+        /* Product Categories */
+        .products-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1em;
+            color: var(--gray-text);
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(45, 80, 22, 0.15);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #e8ede6 0%, #f5f7f0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            color: rgba(45, 80, 22, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(88, 139, 47, 0.05) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .product-content {
+            padding: 35px 30px;
+        }
+
+        .product-category {
+            font-size: 0.85em;
+            color: var(--secondary-color);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .product-description {
+            color: var(--gray-text);
+            font-size: 0.95em;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .product-features li {
+            color: var(--gray-text);
+            font-size: 0.9em;
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .product-features li::before {
+            content: '🌿';
+            position: absolute;
+            left: 0;
+            font-size: 1em;
+        }
+
+        /* Values Section */
+        .values-section {
+            background: var(--white);
+            padding: 80px 20px;
+            margin-top: 80px;
+        }
+
+        .values-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, #f9fdf6 0%, #f1f5ea 100%);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid rgba(85, 139, 47, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .value-card:hover {
+            border-color: var(--secondary-color);
+            box-shadow: 0 15px 40px rgba(45, 80, 22, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .value-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .value-description {
+            color: var(--gray-text);
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .newsletter-box {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 20px;
+            padding: 60px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .newsletter-box h2 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .newsletter-box p {
+            font-size: 1.05em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            padding: 15px 40px;
+            background: var(--white);
+            color: var(--primary-color);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            white-space: nowrap;
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: var(--white);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .footer-contact {
+            margin: 20px 0;
+            font-size: 1.05em;
+        }
+
+        .footer-contact a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: var(--white);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 30px 0;
+        }
+
+        .footer-bottom {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+            font-size: 1.3em;
+        }
+
+        .social-links a {
+            color: var(--white);
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+
+            .tagline {
+                font-size: 1.2em;
+            }
+
+            .section-title {
+                font-size: 1.8em;
+            }
+
+            .nav-links {
+                gap: 20px;
+                font-size: 0.9em;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-box {
+                padding: 40px 20px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-form input,
+            .newsletter-form button {
+                width: 100%;
+            }
+
+            .hero {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">🌿 ECRUVA</div>
+            <ul class="nav-links">
+                <li><a href="#products">Products</a></li>
+                <li><a href="#values">Values</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="coming-soon-badge"> COMING SOON </div>
+            
+            <h1>Ecruva</h1>
+            <p class="tagline">Weaving Nature into Living</p>
+            <p class="description">
+                Premium sustainable fabrics crafted with purpose. From elegant bags to luxurious bedsheets and timeless curtains — every piece tells a story of nature, ethics, and exceptional craftsmanship.
+            </p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <h2 class="section-title">Our Collections</h2>
+        <p class="section-subtitle">
+            Discover our range of sustainable, ethically-sourced textile products designed for the conscious home.
+        </p>
+        
+        <div class="products-grid">
+            <!-- Bags -->
+            <div class="product-card">
+                <div class="product-image">👜</div>
+                <div class="product-content">
+                    <div class="product-category">Collection</div>
+                    <h3 class="product-name">Sustainable Bags</h3>
+                    <p class="product-description">
+                        Handcrafted bags that combine functionality with elegance. Perfect for everyday use or special occasions.
+                    </p>
+                    <ul class="product-features">
+                        <li>Premium natural fibers</li>
+                        <li>Durable & long-lasting</li>
+                        <li>Ethically produced</li>
+                        <li>Available in multiple styles</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bedsheets -->
+            <div class="product-card">
+                <div class="product-image">🛏️</div>
+                <div class="product-content">
+                    <div class="product-category">Collection</div>
+                    <h3 class="product-name">Luxe Bedsheets</h3>
+                    <p class="product-description">
+                        Experience ultimate comfort with our soft, breathable bedsheets made from organic materials.
+                    </p>
+                    <ul class="product-features">
+                        <li>Organic cotton & bamboo</li>
+                        <li>Ultra-soft & breathable</li>
+                        <li>Temperature regulating</li>
+                        <li>Eco-friendly dyes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Curtains -->
+            <div class="product-card">
+                <div class="product-image">🪟</div>
+                <div class="product-content">
+                    <div class="product-category">Collection</div>
+                    <h3 class="product-name">Elegant Curtains</h3>
+                    <p class="product-description">
+                        Transform your space with our sustainable curtains featuring timeless designs and superior quality.
+                    </p>
+                    <ul class="product-features">
+                        <li>Natural jute & linen blend</li>
+                        <li>Light-filtering & privacy</li>
+                        <li>Elegant, modern designs</li>
+                        <li>Easy maintenance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section" id="values">
+        <div class="values-container">
+            <h2 class="section-title">Our Core Values</h2>
+            <p class="section-subtitle">
+                We believe in crafting products that care for both people and the planet.
+            </p>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <span class="value-icon">🌱</span>
+                    <h3 class="value-title">Sustainability</h3>
+                    <p class="value-description">
+                        Natural materials like jute, cotton, and bamboo sourced responsibly for a better tomorrow.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🔄</span>
+                    <h3 class="value-title">Circularity</h3>
+                    <p class="value-description">
+                        Recyclable, biodegradable products designed for a circular economy and minimal waste.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🤝</span>
+                    <h3 class="value-title">Ethical Practices</h3>
+                    <p class="value-description">
+                        Fair sourcing, transparent supply chains, and support for artisan communities worldwide.
+                    </p>
+                </div>
+                <div class="value-card">
+                    <span class="value-icon">🧵</span>
+                    <h3 class="value-title">Design Integrity</h3>
+                    <p class="value-description">
+                        Aesthetic excellence, functional design, and unwavering eco-responsibility in every piece.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section" id="contact">
+        <div class="newsletter-box">
+            <h2>Stay Connected</h2>
+            <p>Get notified when our new collection launches. Be the first to experience sustainable luxury.</p>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing! We\'ll keep you updated.');">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Notify Me</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">ECRUVA EXPORTS</div>
+            <p style="font-size: 1.05em; margin-bottom: 20px;">Weaving Nature into Living</p>
+            
+            <div class="footer-contact">
+                📧 <a href="mailto:hello@ecruva.com">ecruvaexports@gmail.com</a>
+            </div>
+
+            <div class="social-links">
+                <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+                <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ecruva. All rights reserved. | Crafting sustainable textiles with purpose.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
