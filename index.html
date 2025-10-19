@@ -316,10 +316,18 @@
         }
 
         .product-features li::before {
-            content: '🌿';
+            content: '';
             position: absolute;
             left: 0;
             font-size: 1em;
+        }
+
+        .product-features li::before {
+            content: '';
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            margin-right: 8px;
         }
 
         /* Values Section */
@@ -552,7 +560,7 @@
     <!-- Navigation -->
     <nav>
         <div class="nav-container">
-            <div class="nav-logo">🌿 ECRUVA</div>
+            <div class="nav-logo"><i class="fas fa-leaf" style="margin-right: 8px;"></i>ECRUVA</div>
             <ul class="nav-links">
                 <li><a href="#products">Products</a></li>
                 <li><a href="#values">Values</a></li>
@@ -584,7 +592,7 @@
         <div class="products-grid">
             <!-- Bags -->
             <div class="product-card">
-                <div class="product-image">👜</div>
+                <div class="product-image"><i class="fas fa-bag-shopping"></i></div>
                 <div class="product-content">
                     <div class="product-category">Collection</div>
                     <h3 class="product-name">Sustainable Bags</h3>
@@ -602,7 +610,7 @@
 
             <!-- Bedsheets -->
             <div class="product-card">
-                <div class="product-image">🛏️</div>
+                <div class="product-image"><i class="fas fa-bed"></i></div>
                 <div class="product-content">
                     <div class="product-category">Collection</div>
                     <h3 class="product-name">Luxe Bedsheets</h3>
@@ -620,7 +628,7 @@
 
             <!-- Curtains -->
             <div class="product-card">
-                <div class="product-image">🪟</div>
+                <div class="product-image"><i class="fas fa-window-maximize"></i></div>
                 <div class="product-content">
                     <div class="product-category">Collection</div>
                     <h3 class="product-name">Elegant Curtains</h3>
@@ -648,28 +656,28 @@
             
             <div class="values-grid">
                 <div class="value-card">
-                    <span class="value-icon">🌱</span>
+                    <span class="value-icon"><i class="fas fa-sprout"></i></span>
                     <h3 class="value-title">Sustainability</h3>
                     <p class="value-description">
                         Natural materials like jute, cotton, and bamboo sourced responsibly for a better tomorrow.
                     </p>
                 </div>
                 <div class="value-card">
-                    <span class="value-icon">🔄</span>
+                    <span class="value-icon"><i class="fas fa-recycle"></i></span>
                     <h3 class="value-title">Circularity</h3>
                     <p class="value-description">
                         Recyclable, biodegradable products designed for a circular economy and minimal waste.
                     </p>
                 </div>
                 <div class="value-card">
-                    <span class="value-icon">🤝</span>
+                    <span class="value-icon"><i class="fas fa-handshake"></i></span>
                     <h3 class="value-title">Ethical Practices</h3>
                     <p class="value-description">
                         Fair sourcing, transparent supply chains, and support for artisan communities worldwide.
                     </p>
                 </div>
                 <div class="value-card">
-                    <span class="value-icon">🧵</span>
+                    <span class="value-icon"><i class="fas fa-cut"></i></span>
                     <h3 class="value-title">Design Integrity</h3>
                     <p class="value-description">
                         Aesthetic excellence, functional design, and unwavering eco-responsibility in every piece.
@@ -698,7 +706,7 @@
             <p style="font-size: 1.05em; margin-bottom: 20px;">Weaving Nature into Living</p>
             
             <div class="footer-contact">
-                📧 <a href="mailto:hello@ecruva.com">ecruvaexports@gmail.com</a>
+                <i class="fas fa-envelope" style="margin-right: 8px;"></i><a href="mailto:hello@ecruva.com">ecruvaexports@gmail.com</a>
             </div>
 
             <div class="social-links">
